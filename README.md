@@ -1,5 +1,9 @@
 # dropped
 
+[![CI](https://github.com/phrypy/dropped/actions/workflows/ci.yml/badge.svg)](https://github.com/phrypy/dropped/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/phrypy/dropped?sort=semver)](https://github.com/phrypy/dropped/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/phrypy/dropped)](LICENSE)
+
 **See exactly what your AI coding agent reads from your instruction files — and what it silently drops.**
 
 Tools like Codex truncate `AGENTS.md` past a hard limit (32 KiB) **with no warning** — every rule past the cut is simply never sent to the model. Your agent looks like it's ignoring you. It never saw the instruction.
