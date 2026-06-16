@@ -8,6 +8,7 @@ import (
 
 	"github.com/phrypy/dropped/internal/limits"
 	"github.com/phrypy/dropped/internal/measure"
+	"github.com/phrypy/dropped/internal/scan"
 )
 
 type palette struct {
@@ -136,7 +137,7 @@ func scanNames(only string) []string {
 	if only != "" {
 		return []string{only}
 	}
-	return []string{"AGENTS.md", "CLAUDE.md", ".cursorrules"}
+	return scan.DefaultNames
 }
 
 func targetLabel(tool *limits.Tool, unit limits.Unit) string {

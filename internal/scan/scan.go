@@ -10,7 +10,7 @@ import (
 
 // DefaultNames are the instruction files dropped recognises when handed a
 // directory. AGENTS.md is the converging cross-tool standard and may be nested.
-var DefaultNames = []string{"AGENTS.md", "CLAUDE.md", ".cursorrules"}
+var DefaultNames = []string{"AGENTS.md", "CLAUDE.md", ".cursorrules", ".windsurfrules", "GEMINI.md"}
 
 var skipDirs = map[string]bool{
 	".git":         true,
