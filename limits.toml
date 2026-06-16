@@ -20,6 +20,26 @@ source = "https://github.com/openai/codex/issues/7138"
 last_verified = "2026-06-16"
 note = "Codex enforces a 32 KiB default (project_doc_max_bytes); AGENTS.md content beyond that is silently truncated with no warning surfaced in the TUI. Raise project_doc_max_bytes or split into nested AGENTS.md files."
 
+[[tool]]
+name = "windsurf"
+aliases = ["cascade"]
+file = ".windsurfrules"
+limit = 12000
+unit = "chars"
+source = "https://docs.devin.ai/desktop/cascade/memories"
+last_verified = "2026-06-17"
+note = "Windsurf (Cascade) limits each workspace rules file to 12,000 characters. Newer versions use .windsurf/rules/*.md with the same per-file limit. Split rules across multiple files to stay under it. (Global rules use a separate 6,000-char cap; see windsurf-global.)"
+
+[[tool]]
+name = "windsurf-global"
+aliases = ["cascade-global"]
+file = "global_rules.md"
+limit = 6000
+unit = "chars"
+source = "https://docs.devin.ai/desktop/cascade/memories"
+last_verified = "2026-06-17"
+note = "Windsurf (Cascade) limits the global rules file (global_rules.md) to 6,000 characters. Per-workspace rule files get 12,000 chars each (see the windsurf entry)."
+
 # ── template (copy this, fill it in, delete the leading '# ') ──────────────
 # [[tool]]
 # name = "yourtool"
