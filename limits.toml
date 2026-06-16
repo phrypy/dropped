@@ -1,0 +1,32 @@
+# limits.toml — the community-editable table of per-tool truncation limits.
+#
+# This is the heart of `dropped`, and the easiest way to contribute: adding a
+# tool is one [[tool]] block. Every row MUST cite a source and a verification
+# date — an unsourced limit is how this tool would ship a false positive, so
+# `dropped` refuses to load a row without one.
+#
+# To add a tool, copy the template at the bottom, fill it in, add a fixture
+# under testdata/, and open a PR. See CONTRIBUTING.md.
+
+schema_version = 1
+
+[[tool]]
+name = "codex"
+aliases = ["openai-codex", "openai"]
+file = "AGENTS.md"
+limit = 32768           # 32 KiB
+unit = "bytes"
+source = "https://github.com/openai/codex/issues/7138"
+last_verified = "2026-06-16"
+note = "Codex enforces a 32 KiB default (project_doc_max_bytes); AGENTS.md content beyond that is silently truncated with no warning surfaced in the TUI. Raise project_doc_max_bytes or split into nested AGENTS.md files."
+
+# ── template — copy this, fill it in, delete the leading '# ' ──────────────
+# [[tool]]
+# name = "yourtool"
+# aliases = ["alt-name"]
+# file = "AGENTS.md"            # which instruction file this limit applies to
+# limit = 12000                 # the hard cut
+# unit = "chars"                # "bytes" or "chars" (chars = Unicode code points)
+# source = "https://github.com/owner/repo/issues/123"   # proof of the limit
+# last_verified = "2026-06-16"  # YYYY-MM-DD you confirmed it
+# note = "One sentence: when it truncates and how to work around it."

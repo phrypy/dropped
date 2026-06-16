@@ -1,0 +1,10 @@
+# Build output
+/dropped
+/dist/
+*.out
+*.test
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,44 @@
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: dropped
+    main: .
+    binary: dropped
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+
+archives:
+  - formats: [tar.gz]
+    name_template: >-
+      {{ .ProjectName }}_{{ .Os }}_{{ .Arch }}
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+
+checksum:
+  name_template: "checksums.txt"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+
+# Uncomment once a homebrew-tap repo exists at github.com/phrypy/homebrew-tap.
+# brews:
+#   - repository:
+#       owner: phrypy
+#       name: homebrew-tap
+#     homepage: "https://github.com/phrypy/dropped"
+#     description: "See what your AI coding agent silently drops from its instruction files."
+#     license: "MIT"

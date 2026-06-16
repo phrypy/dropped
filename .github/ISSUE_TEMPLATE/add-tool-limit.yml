@@ -1,0 +1,39 @@
+name: Add / update a tool limit
+description: Tell us a tool's instruction-file truncation limit so dropped can check against it.
+title: "limits: add <tool>"
+labels: ["good first issue", "limits"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool name
+      placeholder: e.g. cursor, gemini-cli, windsurf
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: Instruction file
+      placeholder: e.g. AGENTS.md, CLAUDE.md, .cursorrules
+    validations:
+      required: true
+  - type: input
+    id: limit
+    attributes:
+      label: Limit and unit
+      placeholder: e.g. 32768 bytes, or 12000 chars
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source (REQUIRED)
+      description: A link proving the limit — a bug report, changelog, doc, or commit.
+      placeholder: https://github.com/owner/repo/issues/123
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: How did you verify it?
+      description: What you observed, and any workaround worth noting.
