@@ -34,11 +34,12 @@ changelog:
       - "^test:"
       - "^chore:"
 
-# Uncomment once a homebrew-tap repo exists at github.com/phrypy/homebrew-tap.
-# brews:
-#   - repository:
-#       owner: phrypy
-#       name: homebrew-tap
-#     homepage: "https://github.com/phrypy/dropped"
-#     description: "See what your AI coding agent silently drops from its instruction files."
-#     license: "MIT"
+brews:
+  - repository:
+      owner: phrypy
+      name: homebrew-tap
+    homepage: "https://github.com/phrypy/dropped"
+    description: "See what your AI coding agent silently drops from its instruction files."
+    license: "MIT"
+    test: |
+      system "#{bin}/dropped", "--version"
