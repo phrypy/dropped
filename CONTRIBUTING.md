@@ -18,11 +18,11 @@ The most valuable contribution is **adding a tool's truncation limit**. It's a o
    note = "When it truncates and how to work around it."
    ```
 
-2. **Cite a real source.** A linked bug report, changelog, doc, or commit that shows the limit. PRs without a verifiable source can't be merged — an unsourced number is how this tool would ship a false positive, which is the one thing that kills trust in a linter.
+2. **Cite a real source.** A linked bug report, changelog, doc, or commit that shows the limit. PRs without a verifiable source can't be merged. An unsourced number is how this tool would ship a false positive, which is the one thing that kills trust in a linter.
 
 3. **Open the PR.** CI runs `go test ./...`, which includes a check that `limits.toml` is valid. If it's green, you're done.
 
-> Not sure of the exact number? Open an issue with what you've observed and a link — half a verified data point is still useful.
+> Not sure of the exact number? Open an issue with what you've observed and a link; half a verified data point is still useful.
 
 ## What belongs in v1
 
@@ -43,7 +43,7 @@ gofmt -l .        # must print nothing
 ```
 
 - Keep the core honest: byte offsets are the source of truth; sections are an annotation on top.
-- New parsing behavior needs a fixture or table test — especially anything touching encodings (BOM, CRLF), code fences, or frontmatter, which are the false-positive landmines.
+- New parsing behavior needs a fixture or table test, especially anything touching encodings (BOM, CRLF), code fences, or frontmatter, which are the false-positive landmines.
 
 ## Reporting a wrong number
 

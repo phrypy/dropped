@@ -2,7 +2,7 @@
 // exact byte offsets so a truncation cut can be located precisely.
 //
 // The cardinal rule: byte offsets are the truth. Sections are an annotation
-// drawn on top of those offsets — never the unit of truncation. A cut can (and
+// drawn on top of those offsets, never the unit of truncation. A cut can (and
 // usually does) land in the middle of a section, and the renderer must show
 // that honestly rather than rounding to whole sections.
 package parse

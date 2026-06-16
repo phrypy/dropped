@@ -28,7 +28,7 @@ body:
     id: source
     attributes:
       label: Source (REQUIRED)
-      description: A link proving the limit — a bug report, changelog, doc, or commit.
+      description: A link proving the limit (a bug report, changelog, doc, or commit).
       placeholder: https://github.com/owner/repo/issues/123
     validations:
       required: true

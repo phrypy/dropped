@@ -20,7 +20,7 @@ func TestCutByteOffsetBytes(t *testing.T) {
 }
 
 func TestCutByteOffsetChars(t *testing.T) {
-	// "héllo" — é is 2 bytes, so 5 chars span 6 bytes.
+	// "héllo": é is 2 bytes, so 5 chars span 6 bytes.
 	raw := []byte("héllo")
 	if got := Count(raw, limits.Chars); got != 5 {
 		t.Fatalf("char count = %d, want 5", got)

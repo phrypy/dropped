@@ -3,7 +3,7 @@
 //
 // Every row must cite a source and a verification date. An unsourced limit is
 // exactly how this tool would ship a false positive, so validation is strict on
-// purpose — see validate.
+// purpose; see validate.
 package limits
 
 import (

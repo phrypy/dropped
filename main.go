@@ -1,5 +1,5 @@
 // Command dropped shows exactly what an AI coding agent reads from your
-// instruction files — and what it silently drops when the file is over a tool's
+// instruction files, and what it silently drops when the file is over a tool's
 // hard limit.
 package main
 
@@ -199,7 +199,7 @@ func colorEnabled(noColor bool) bool {
 }
 
 func usage(fs *flag.FlagSet) {
-	fmt.Fprint(os.Stderr, `dropped — see what your AI coding agent silently drops
+	fmt.Fprint(os.Stderr, `dropped - see what your AI coding agent silently drops
 
 USAGE:
   dropped [flags] [paths...]

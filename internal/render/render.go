@@ -43,10 +43,10 @@ func writeFile(w io.Writer, r measure.Result, tool *limits.Tool, p palette) {
 	// Header line.
 	switch {
 	case !r.HasLimit:
-		fmt.Fprintf(w, "%s%s%s  —  %s  %s(measurement only — no target limit)%s\n",
+		fmt.Fprintf(w, "%s%s%s  ·  %s  %s(measurement only, no target limit)%s\n",
 			p.bold, r.Path, p.reset, amount(r.Total, r.Unit), p.dim, p.reset)
 	case r.Truncated:
-		fmt.Fprintf(w, "%s%s%s  —  %s / %s (%s)  %s%s✂ TRUNCATED%s\n",
+		fmt.Fprintf(w, "%s%s%s  ·  %s / %s (%s)  %s%s✂ TRUNCATED%s\n",
 			p.bold, r.Path, p.reset, amount(r.Total, r.Unit), amount(r.Limit, r.Unit),
 			targetLabel(tool, r.Unit), p.bold, p.red, p.reset)
 		fmt.Fprintf(w, "  %scut at byte %d (line %d, col %d)%s\n",
@@ -55,7 +55,7 @@ func writeFile(w io.Writer, r measure.Result, tool *limits.Tool, p palette) {
 			fmt.Fprintf(w, "  %s↳ the cut falls inside a multi-byte character%s\n", p.dim, p.reset)
 		}
 	default:
-		fmt.Fprintf(w, "%s%s%s  —  %s / %s (%s)  %s%s✓ fits%s\n",
+		fmt.Fprintf(w, "%s%s%s  ·  %s / %s (%s)  %s%s✓ fits%s\n",
 			p.bold, r.Path, p.reset, amount(r.Total, r.Unit), amount(r.Limit, r.Unit),
 			targetLabel(tool, r.Unit), p.bold, p.green, p.reset)
 	}
