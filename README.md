@@ -6,6 +6,8 @@ Tools like Codex truncate `AGENTS.md` past a hard limit (32 KiB) **with no warni
 
 `dropped` is a fast, offline CLI that shows you the cut line, exactly where it lands, and which of your rules fall off the back.
 
+![dropped showing what Codex silently truncates from an oversized AGENTS.md](assets/demo.gif)
+
 ```
 $ dropped --target codex AGENTS.md
 
