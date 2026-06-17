@@ -73,6 +73,10 @@ Every limit in [`limits.toml`](limits.toml) cites a source and a verification da
 | Tool | File | Limit | Unit | Source |
 |------|------|-------|------|--------|
 | codex | AGENTS.md | 32,768 | bytes | [openai/codex#7138](https://github.com/openai/codex/issues/7138) |
+| windsurf | .windsurfrules | 12,000 | chars | [Cascade docs](https://docs.devin.ai/desktop/cascade/memories) |
+| windsurf (global) | global_rules.md | 6,000 | chars | [Cascade docs](https://docs.devin.ai/desktop/cascade/memories) |
+
+Cursor, Claude Code, Gemini CLI, and opencode have no documented hard cut (they consume the context budget instead), so they run in measurement mode only.
 
 Know a tool's limit? [Add a row.](CONTRIBUTING.md)
 
@@ -81,6 +85,29 @@ Know a tool's limit? [Add a row.](CONTRIBUTING.md)
 - **v1 (now):** byte/char-exact truncation X-ray, `--ci` gate, JSON, community limits table.
 - **Next:** file-path staleness lint (flag rules that reference files which no longer exist; path-only, near-zero false positives).
 - **The north star:** *"did my agent actually obey?"* Golden tests that assert an agent follows specific rules. Truncation is just the first way a rule gets ignored.
+
+## FAQ
+
+**Why is my AI coding agent ignoring my AGENTS.md / instructions?**
+Often because the file is over the tool's size limit and the part past the cut is never sent to the model. The agent isn't disobeying, it never received those lines. Run `dropped --target codex` to see exactly what's dropped.
+
+**Does Codex truncate AGENTS.md?**
+Yes. Codex caps AGENTS.md at 32 KiB (32,768 bytes, the `project_doc_max_bytes` default) and silently drops anything past it, with no warning in the TUI.
+
+**What is the AGENTS.md size limit?**
+For Codex it is 32 KiB. There is no single cross-tool limit; each tool differs, which is why `dropped` keeps a sourced table. Run `dropped --list-tools` to see the known limits.
+
+**What is the Windsurf rules file character limit?**
+Windsurf (Cascade) limits each workspace rules file to 12,000 characters and the global rules file (`global_rules.md`) to 6,000 characters. Split rules across multiple files to stay under it.
+
+**Do Cursor, Claude Code, or Gemini CLI have a rules-file size limit?**
+No documented hard truncation cap (as of June 2026). Their instruction files (`.cursor/rules`, `CLAUDE.md`, `GEMINI.md`) consume the shared context budget instead of being cut at a fixed size, so `dropped` reports them in measurement mode but gives no truncation verdict.
+
+**How do I see what my AI coding agent actually reads?**
+Point `dropped` at your repo. `dropped .` lists every instruction file and its size; `dropped --target <tool>` shows the exact byte where the file is cut and which rules survive, are partially cut, or are dropped entirely.
+
+**How do I check this in CI?**
+`dropped --target codex --ci .` exits non-zero if any instruction file would be truncated, so you can fail a build before an over-long AGENTS.md ships.
 
 ## Contributing
 
